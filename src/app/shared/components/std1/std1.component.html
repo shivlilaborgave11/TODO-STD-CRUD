@@ -1,0 +1,71 @@
+<h2 class="text-danger text-center">STUDENT CRUD Using @Viewchild</h2>
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-5 mb-5 mb-md-0">
+            <h1 class="alert alert-info">{{isInEditMode?"Update Student":"Add Student"}}</h1>
+
+            <div class="form-group">
+               <label for="fname1"><strong>First Name</strong></label>
+               <input id="fname1" type="text" #fname1 class="form-control">
+            </div>
+
+            <div class="form-group">
+              <label for="lname1"><strong>Last Name</strong></label>
+              <input id="lname1"  type="text" #lname1 class="form-control">
+            </div>
+
+            <div class="form-group">
+                <label for="email1"><strong>Email</strong></label>
+                <input id="email1" type="text" #email1 class="form-control">
+            </div>
+
+            <div class="form-group">
+                <label for="contact1"><strong>Contact</strong></label>
+                <input id="contact1" type="text" #contact1 class="form-control">
+            </div>
+
+            <button class="btn-block" mat-raised-button color="primary"
+            *ngIf="!isInEditMode"
+            (click)="onStudentAdd()">Add Student</button>
+
+            <button class="btn-block" mat-raised-button color="primary"
+            *ngIf="isInEditMode"
+            (click)="onStudentUpdate()">Update Student</button>
+
+        </div>
+        <div class="col-md-7">
+            <div class="table-responsive">
+                <table class="table table-bordered"
+                *ngIf="this.studentsArray1.length>0;else:noStudent">
+                    <thead class="text-center">
+                        <tr>
+                            <th>Sr.no.</th>
+                            <th>FullName</th>
+                            <th>Email</th>
+                            <th>contact</th>
+                            <th>Edit</th>
+                            <th>Remove</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-center">
+                        <tr *ngFor="let s1 of studentsArray1,let i=index;trackBy:trackById">
+                            <td>{{i+1}}</td>
+                            <td>{{s1.fname}} {{s1.lname}}</td>
+                            <td>{{s1.email}}</td>
+                            <td>{{s1.contact}}</td>
+                            <td><button class="mr-2" mat-mini-fab color="primary"
+                               (click)="onStudentEdit(s1)" ><mat-icon>edit</mat-icon></button></td>
+                            <td><button mat-mini-fab color="warn"
+                                (click)="onStudentRemove(s1.stdId)"><mat-icon>delete</mat-icon></button></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <ng-template #noStudent>
+                    <p class="alert alert-warning">
+                        No More Student's data!!!
+                    </p>
+                </ng-template>
+            </div>
+        </div>
+    </div>
+</div>

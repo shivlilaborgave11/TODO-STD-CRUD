@@ -1,0 +1,74 @@
+<h2 class="text-danger text-center">Student CRUD using Pass as an Argument</h2>
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-5">
+            <h1 class="alert alert-info">{{isInEditMode?"Update Student":"Add Student"}}</h1>
+            <div class="form-group">
+                <label for="fname2"><strong>First Name</strong></label>
+                <input id="fname2" type="text" #fname2 class="form-control">
+            </div>
+
+              <div class="form-group">
+                <label for="lname2"><strong>Last Name</strong></label>
+                <input id="lname2" type="text" #lname2 class="form-control">
+            </div>
+
+              <div class="form-group">
+                <label for="email2"><strong>Email</strong></label>
+                <input id="email2" type="text" #email2 class="form-control">
+            </div>
+
+              <div class="form-group">
+                <label for="contact2"><strong>contact</strong></label>
+                <input id="contact2" type="text" #contact2 class="form-control">
+            </div>
+            <button class="btn-block" mat-raised-button color="primary"
+            *ngIf="!isInEditMode"
+            (click)="onStudentAdd(fname2,lname2,email2,contact2)">Add Student</button>
+
+            <button class="btn-block" mat-raised-button color="warn"
+            (click)="onStudentUpdate(fname2,lname2,email2,contact2)"
+            *ngIf="isInEditMode">Update Student</button>
+        </div>
+        <div class="col-md-7">
+            <div class="table-responsive">
+                <table class="table table-bordered"
+                *ngIf="this.studentsArray2.length>0;else nostd">
+                    <thead>
+                        <tr>
+                            <th>sr.no.</th>
+                            <th>FullName</th>
+                            <th>Email</th>
+                            <th>Contact</th>
+                            <th>Edit</th>
+                            <th>Remove</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let s2 of studentsArray2;let i=index;trackBy:trackById"
+                        class="text-center">
+                            <td>{{i+1}}</td>
+                            <td>{{s2.fname}} {{s2.lname}}</td>
+                            <td>{{s2.email}}</td>
+                            <td>{{s2.contact}}</td>
+                            <td>
+                                <button mat-mini-fab color="primary"
+                                (click)="onStudentEdit(s2,fname2,lname2,email2,contact2)"><mat-icon>edit</mat-icon></button>
+                                </td>
+                                <td>
+                                <button mat-mini-fab color="warn"
+                                (click)="onStudentRemove(s2.stdId)"><mat-icon>delete</mat-icon></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <ng-template #nostd>
+                        <p class="alert alert-danger">
+                            NO Student more data!!!
+                        </p>
+                    </ng-template>
+            </div>
+        </div>
+
+    </div>
+    </div>

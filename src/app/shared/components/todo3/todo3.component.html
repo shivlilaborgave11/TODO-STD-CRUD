@@ -1,0 +1,43 @@
+
+<div class="container mt-2">
+    <h2 class="text-danger text-center">TODO CRUD using [(ngModel)]</h2>
+    <div class="row">
+        <div class="col-md-6">
+            <h2 class="alert alert-info">{{isInEditMode?"Update Todo":"Add TODO"}}</h2>
+            <div class="form-group">
+                <label for="todoItem"><strong>TODO ITEM</strong></label>
+                <input id="todoItem" type="text" [(ngModel)]="todoItem" class="form-control">
+            </div>
+            <button class="btn-block" mat-raised-button color="primary"
+            (click)="onTodoAdd()"
+            *ngIf="!isInEditMode">ADD TODO</button>
+
+            <button class="btn-block" mat-raised-button color="primary"
+            (click)="onTodoUpdate()"
+            *ngIf="isInEditMode">Update TODO</button>
+        </div>
+            <div class="col-md-6">
+                <ul class="group-item" *ngIf="this.todosArray3.length>0;else notodos">
+                    <li class="list-group-item d-flex justify-content-between align-items-center"
+                    *ngFor="let t3 of todosArray3;trackBy:trackById">
+                    <strong>{{t3.todoItem}}</strong>
+                        
+                        <div>
+                            <button class="mr-2" mat-mini-fab color="primary"
+                            (click)="onTodoEdit(t3)"><mat-icon>edit</mat-icon></button>
+
+                            <button mat-mini-fab color="warn"
+                            (click)="onTodoRemove(t3.todoId)"><mat-icon>delete</mat-icon></button>
+                        </div>
+                    </li>
+                </ul>
+                  <ng-template #notodos>
+                    <p class="alert alert-danger">
+                        NO More TODOS!!!
+                    </p>
+                </ng-template>
+            </div>
+    </div>
+</div>
+
+
